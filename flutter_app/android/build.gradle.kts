@@ -22,3 +22,28 @@ subprojects {
 tasks.register<Delete>("clean") {
     delete(rootProject.layout.buildDirectory)
 }
+
+subprojects {
+    project.plugins.withId("com.android.library") {
+        val android = project.extensions.getByName("android")
+        try {
+            val setNamespace = android.javaClass.getMethod("setNamespace", String::class.java)
+            val getNamespace = android.javaClass.getMethod("getNamespace")
+            if (getNamespace.invoke(android) == null) {
+                setNamespace.invoke(android, "com.lucasjosino.on_audio_query")
+            }
+        } catch (e: Exception) {
+        }
+    }
+    project.plugins.withId("com.android.application") {
+        val android = project.extensions.getByName("android")
+        try {
+            val setNamespace = android.javaClass.getMethod("setNamespace", String::class.java)
+            val getNamespace = android.javaClass.getMethod("getNamespace")
+            if (getNamespace.invoke(android) == null) {
+                setNamespace.invoke(android, project.group.toString())
+            }
+        } catch (e: Exception) {
+        }
+    }
+}

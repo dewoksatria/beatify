@@ -6,7 +6,7 @@ import '../widgets/mini_player.dart';
 import 'library_page.dart';
 import 'playlists_page.dart';
 import 'upload_song_page.dart';
-import '../../admin/presentation/pages/admin_dashboard_page.dart';
+import '../../../admin/presentation/pages/admin_dashboard_page.dart';
 import '../../../auth/presentation/pages/profile_page.dart';
 
 class HomePage extends ConsumerStatefulWidget {
